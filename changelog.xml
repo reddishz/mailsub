@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<changelogs>
+	<changelog>
+		<element>pkg_mailsub</element>
+		<type>package</type>
+		<version>1.1.0</version>
+		<addition>
+			<item>提供 Joomla 扩展更新通道，便于发现并安装新版本。</item>
+		</addition>
+		<change>
+			<item>升级后保留管理员邮箱设置和订户相关数据。</item>
+		</change>
+	</changelog>
+	<changelog>
+		<element>pkg_mailsub</element>
+		<type>package</type>
+		<version>1.0.0</version>
+		<addition>
+			<item>首次发布邮件订阅安装包。</item>
+		</addition>
+	</changelog>
+</changelogs>
