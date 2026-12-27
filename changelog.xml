@@ -3,6 +3,16 @@
 	<changelog>
 		<element>pkg_mailsub</element>
 		<type>package</type>
+		<version>1.2.0</version>
+		<addition>
+			<item>订阅成功后向订户发送回执；同一可通知邮箱再次提交不重复发送。</item>
+			<item>本机成功提交后入口显示已订阅，点击后仍可再次提交。</item>
+			<item>同一访客地址在 10 分钟内提交超过 5 次后，拒绝后续提交。</item>
+		</addition>
+	</changelog>
+	<changelog>
+		<element>pkg_mailsub</element>
+		<type>package</type>
 		<version>1.1.0</version>
 		<addition>
 			<item>提供 Joomla 扩展更新通道，便于发现并安装新版本。</item>

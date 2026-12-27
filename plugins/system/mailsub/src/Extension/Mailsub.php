@@ -58,6 +58,12 @@ final class Mailsub extends CMSPlugin implements SubscriberInterface
             return;
         }
 
+        if (!$helper->allowSubscribeAttempt()) {
+            $app->enqueueMessage(Text::_('PLG_SYSTEM_MAILSUB_SUBSCRIBE_LIMIT'), 'error');
+
+            return;
+        }
+
         if (!Session::checkToken('post')) {
             $app->enqueueMessage(Text::_('PLG_SYSTEM_MAILSUB_SUBSCRIBE_ERROR'), 'error');
 
@@ -67,6 +73,7 @@ final class Mailsub extends CMSPlugin implements SubscriberInterface
         $result = $helper->subscribe($input->getString('mailsub_email', ''));
 
         if ($result === 'ok') {
+            $helper->markLocalSubscribed();
             $app->enqueueMessage(Text::_('PLG_SYSTEM_MAILSUB_SUBSCRIBE_OK'));
         } elseif ($result === 'invalid') {
             $app->enqueueMessage(Text::_('PLG_SYSTEM_MAILSUB_SUBSCRIBE_INVALID'), 'error');

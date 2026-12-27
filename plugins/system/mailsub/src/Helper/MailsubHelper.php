@@ -13,6 +13,7 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
+use Joomla\Utilities\IpHelper;
 
 class MailsubHelper
 {
@@ -33,12 +34,15 @@ class MailsubHelper
 
         $now = Factory::getDate()->toSql();
         $row = $this->findByEmail($email);
+        $entered = false;
+        $token = '';
 
         if ($row) {
             if ((int) $row->subscribed === 1) {
                 return 'ok';
             }
 
+            $token = (string) $row->token;
             $query = $this->db->getQuery(true)
                 ->update($this->db->quoteName('#__mailsub_subscribers'))
                 ->set($this->db->quoteName('subscribed') . ' = 1')
@@ -47,6 +51,7 @@ class MailsubHelper
                 ->bind(':modified', $now)
                 ->bind(':id', $row->id, ParameterType::INTEGER);
             $this->db->setQuery($query)->execute();
+            $entered = true;
         } else {
             $token = bin2hex(random_bytes(32));
             $subscribed = 1;
@@ -60,6 +65,11 @@ class MailsubHelper
                 ->bind(':created', $now)
                 ->bind(':modified', $now);
             $this->db->setQuery($query)->execute();
+            $entered = true;
+        }
+
+        if ($entered) {
+            $this->sendReceipt($email, $token);
         }
 
         $this->notifyAdmin(
@@ -68,6 +78,71 @@ class MailsubHelper
         );
 
         return 'ok';
+    }
+
+    public function allowSubscribeAttempt(): bool
+    {
+        $ip = IpHelper::getIp();
+
+        if ($ip === '') {
+            $ip = 'unknown';
+        }
+
+        $dir = JPATH_CACHE . '/mailsub';
+
+        if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+            return true;
+        }
+
+        $file = $dir . '/' . hash('sha256', $ip) . '.json';
+        $handle = @fopen($file, 'c+');
+
+        if ($handle === false) {
+            return true;
+        }
+
+        flock($handle, LOCK_EX);
+        $raw = stream_get_contents($handle);
+        $data = json_decode($raw !== false ? $raw : '', true);
+        $now = time();
+        $start = (int) ($data['start'] ?? 0);
+        $count = (int) ($data['count'] ?? 0);
+
+        if ($start < 1 || ($now - $start) >= 600) {
+            $start = $now;
+            $count = 0;
+        }
+
+        if ($count >= 5) {
+            flock($handle, LOCK_UN);
+            fclose($handle);
+
+            return false;
+        }
+
+        $count++;
+        rewind($handle);
+        ftruncate($handle, 0);
+        fwrite($handle, json_encode(['start' => $start, 'count' => $count]));
+        fflush($handle);
+        flock($handle, LOCK_UN);
+        fclose($handle);
+
+        return true;
+    }
+
+    public function markLocalSubscribed(): void
+    {
+        $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+
+        setcookie('mailsub_subscribed', '1', [
+            'expires' => time() + 31536000,
+            'path' => '/',
+            'secure' => $secure,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        $_COOKIE['mailsub_subscribed'] = '1';
     }
 
     public function cancel(string $token): string
@@ -279,6 +354,16 @@ class MailsubHelper
         }
 
         return '';
+    }
+
+    private function sendReceipt(string $email, string $token): void
+    {
+        $cancel = $this->siteRoot() . 'index.php?mailsub_cancel=' . rawurlencode($token);
+        $this->sendMail(
+            $email,
+            Text::_('PLG_SYSTEM_MAILSUB_RECEIPT_SUBJECT'),
+            sprintf(Text::_('PLG_SYSTEM_MAILSUB_RECEIPT_BODY'), $cancel)
+        );
     }
 
     private function sendMail(string $to, string $subject, string $body): bool
