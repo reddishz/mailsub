@@ -4,14 +4,17 @@ Joomla 邮件订阅扩展。
 
 站点访客留下邮箱后，可在新文章发布时收到通知。接收人点击邮件中的取消链接即可退订。
 
+产品页：[https://srs.pub/](https://srs.pub/)
+
 ## 安装
 
-1. 在 Joomla 后台安装本产品的安装包。
-2. 启用 **System - Mail Subscribe**。
-3. 发布 **Mail Subscribe** 模块，并指定显示位置。
-4. 确认站点能够发信。
+1. 下载当前安装包：[pkg_mailsub.zip](https://github.com/reddishz/mailsub/releases/latest/download/pkg_mailsub.zip)。也可以打开 [最新 Release](https://github.com/reddishz/mailsub/releases/latest)。该 `latest` 地址会指向当前最新正式发布。
+2. 在 Joomla 5.4 后台安装该安装包。
+3. 启用 **System - Mail Subscribe**。
+4. 发布 **Mail Subscribe** 模块，并指定显示位置。
+5. 确认站点能够发信。
 
-安装后，站点会记住本产品的更新通道。之后可在 **系统 → 更新 → 扩展** 中检查并安装新版本。
+安装后，站点会记住本产品的更新通道。之后可在 **系统 → 更新 → 扩展** 中检查并安装新版本。变更说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 使用
 
@@ -20,4 +23,6 @@ Joomla 邮件订阅扩展。
 - 通知邮件含取消链接，打开后立即停止后续通知。
 - 插件参数可填写管理员邮箱。留空时，统计消息发到站点发信邮箱。两个都没有则不发送统计消息。订阅、退订和新文章发送完成后会发出统计消息。
 
-许可证：GPL-2.0-or-later。
+问题反馈：[Issues](https://github.com/reddishz/mailsub/issues)
+
+许可证：[GPL-2.0-or-later](LICENSE)
