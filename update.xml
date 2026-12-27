@@ -6,12 +6,12 @@
 		<element>pkg_mailsub</element>
 		<type>package</type>
 		<client>site</client>
-		<version>1.1.0</version>
+		<version>1.2.0</version>
 		<infourl title="Mail Subscribe">https://srs.pub/</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/reddishz/mailsub/releases/download/1.1.0/pkg_mailsub.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/reddishz/mailsub/releases/download/1.2.0/pkg_mailsub.zip</downloadurl>
 		</downloads>
-		<sha256>893025de9b34efe60ba9e3530fc1545712787e78f4095eb3944c535cfd81ffbf</sha256>
+		<sha256>e5b22d98857afd142be6f1572cd8c812cff5496b300b53a5475c271162ea6b93</sha256>
 		<tags>
 			<tag>stable</tag>
 		</tags>
