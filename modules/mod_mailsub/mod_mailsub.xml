@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>mod_mailsub</name>
+	<author>reddish</author>
+	<creationDate>2026-12-27</creationDate>
+	<copyright>(C) 2026 reddish</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<version>1.0.0</version>
+	<description>MOD_MAILSUB_XML_DESCRIPTION</description>
+	<namespace path="src">Joomla\Module\Mailsub</namespace>
+	<files>
+		<folder module="mod_mailsub">services</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<folder>language</folder>
+	</files>
+	<languages>
+		<language tag="en-GB">language/en-GB/mod_mailsub.ini</language>
+		<language tag="en-GB">language/en-GB/mod_mailsub.sys.ini</language>
+		<language tag="zh-CN">language/zh-CN/mod_mailsub.ini</language>
+		<language tag="zh-CN">language/zh-CN/mod_mailsub.sys.ini</language>
+	</languages>
+</extension>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>plg_system_mailsub</name>
+	<author>reddish</author>
+	<creationDate>2026-12-27</creationDate>
+	<copyright>(C) 2026 reddish</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_MAILSUB_XML_DESCRIPTION</description>
+	<namespace path="src">Joomla\Plugin\System\Mailsub</namespace>
+	<scriptfile>script.php</scriptfile>
+	<files>
+		<folder plugin="mailsub">services</folder>
+		<folder>src</folder>
+		<folder>language</folder>
+		<folder>sql</folder>
+		<filename>script.php</filename>
+	</files>
+	<languages>
+		<language tag="en-GB">language/en-GB/plg_system_mailsub.ini</language>
+		<language tag="en-GB">language/en-GB/plg_system_mailsub.sys.ini</language>
+		<language tag="zh-CN">language/zh-CN/plg_system_mailsub.ini</language>
+		<language tag="zh-CN">language/zh-CN/plg_system_mailsub.sys.ini</language>
+	</languages>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+		</sql>
+	</uninstall>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="admin_email"
+					type="email"
+					label="PLG_SYSTEM_MAILSUB_FIELD_ADMIN_EMAIL_LABEL"
+					description="PLG_SYSTEM_MAILSUB_FIELD_ADMIN_EMAIL_DESC"
+					validate="email"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+</extension>
