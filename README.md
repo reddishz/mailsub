@@ -6,7 +6,7 @@ Joomla 邮件订阅扩展。
 
 ![邮件订阅示意图：留邮箱、收回执、收新文章通知](assets/subscribe-flow.png)
 
-产品页：[https://srs.pub/](https://srs.pub/)
+产品页：[不到半天上线两个插件，我只操心设计](https://srs.pub/case/design-centric-ai-coding.html)
 
 ## 安装
 
