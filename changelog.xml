@@ -3,6 +3,19 @@
 	<changelog>
 		<element>pkg_mailsub</element>
 		<type>package</type>
+		<version>1.3.0</version>
+		<change>
+			<item>新文章通知改为排版邮件，显示站点名称、封面、标题、摘要和“阅读全文”按钮，退订链接收进页脚。</item>
+			<item>订阅回执采用同样的版式。</item>
+			<item>发给订户的邮件同时附带纯文本内容。</item>
+		</change>
+		<fix>
+			<item>邮件语言统一使用站点前台的默认语言，不再随发布途径变成英文。</item>
+		</fix>
+	</changelog>
+	<changelog>
+		<element>pkg_mailsub</element>
+		<type>package</type>
 		<version>1.2.0</version>
 		<addition>
 			<item>订阅成功后向订户发送回执；同一可通知邮箱再次提交不重复发送。</item>

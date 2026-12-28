@@ -6,7 +6,6 @@ namespace Joomla\Plugin\System\Mailsub\Helper;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Component\Content\Site\Helper\RouteHelper;
@@ -17,6 +16,8 @@ use Joomla\Utilities\IpHelper;
 
 class MailsubHelper
 {
+    private ?MailContent $content = null;
+
     public function __construct(
         private DatabaseInterface $db,
         private CMSApplicationInterface $app,
@@ -73,8 +74,8 @@ class MailsubHelper
         }
 
         $this->notifyAdmin(
-            Text::_('PLG_SYSTEM_MAILSUB_ADMIN_SUBSCRIBE_SUBJECT'),
-            sprintf(Text::_('PLG_SYSTEM_MAILSUB_ADMIN_SUBSCRIBE_BODY'), $email)
+            $this->content()->text('ADMIN_SUBSCRIBE_SUBJECT'),
+            $this->content()->text('ADMIN_SUBSCRIBE_BODY', $email)
         );
 
         return 'ok';
@@ -176,8 +177,8 @@ class MailsubHelper
             $this->db->setQuery($query)->execute();
 
             $this->notifyAdmin(
-                Text::_('PLG_SYSTEM_MAILSUB_ADMIN_UNSUBSCRIBE_SUBJECT'),
-                sprintf(Text::_('PLG_SYSTEM_MAILSUB_ADMIN_UNSUBSCRIBE_BODY'), $row->email)
+                $this->content()->text('ADMIN_UNSUBSCRIBE_SUBJECT'),
+                $this->content()->text('ADMIN_UNSUBSCRIBE_BODY', (string) $row->email)
             );
         }
 
@@ -196,27 +197,25 @@ class MailsubHelper
             return;
         }
 
+        // The saved row carries the intro text, meta description and images in one known form.
+        $article = $this->loadArticle($articleId) ?? $article;
         $subscribers = $this->activeSubscribers();
         $sent = 0;
         $title = (string) ($article->title ?? '');
         $link = $this->articleUrl($article);
 
         foreach ($subscribers as $subscriber) {
-            $cancel = $this->siteRoot() . 'index.php?mailsub_cancel=' . rawurlencode($subscriber->token);
+            $mail = $this->content()->article($article, $link, $this->cancelUrl((string) $subscriber->token));
 
-            if ($this->sendMail(
-                $subscriber->email,
-                sprintf(Text::_('PLG_SYSTEM_MAILSUB_MAIL_SUBJECT'), $title),
-                sprintf(Text::_('PLG_SYSTEM_MAILSUB_MAIL_BODY'), $title, $link, $cancel)
-            )) {
+            if ($this->sendMail($subscriber->email, $mail['subject'], $mail['text'], $mail['html'])) {
                 $sent++;
             }
         }
 
         $this->markNotified($articleId, $sent);
         $this->notifyAdmin(
-            Text::_('PLG_SYSTEM_MAILSUB_ADMIN_SENT_SUBJECT'),
-            sprintf(Text::_('PLG_SYSTEM_MAILSUB_ADMIN_SENT_BODY'), $title, $sent)
+            $this->content()->text('ADMIN_SENT_SUBJECT'),
+            $this->content()->text('ADMIN_SENT_BODY', $title, $sent)
         );
     }
 
@@ -358,15 +357,21 @@ class MailsubHelper
 
     private function sendReceipt(string $email, string $token): void
     {
-        $cancel = $this->siteRoot() . 'index.php?mailsub_cancel=' . rawurlencode($token);
-        $this->sendMail(
-            $email,
-            Text::_('PLG_SYSTEM_MAILSUB_RECEIPT_SUBJECT'),
-            sprintf(Text::_('PLG_SYSTEM_MAILSUB_RECEIPT_BODY'), $cancel)
-        );
+        $mail = $this->content()->receipt($this->cancelUrl($token));
+        $this->sendMail($email, $mail['subject'], $mail['text'], $mail['html']);
     }
 
-    private function sendMail(string $to, string $subject, string $body): bool
+    private function content(): MailContent
+    {
+        return $this->content ??= new MailContent((string) $this->app->get('sitename', ''), $this->siteRoot());
+    }
+
+    private function cancelUrl(string $token): string
+    {
+        return $this->siteRoot() . 'index.php?mailsub_cancel=' . rawurlencode($token);
+    }
+
+    private function sendMail(string $to, string $subject, string $text, string $html = ''): bool
     {
         try {
             $mailer = Factory::getMailer();
@@ -376,7 +381,15 @@ class MailsubHelper
             ]);
             $mailer->addRecipient($to);
             $mailer->setSubject($subject);
-            $mailer->setBody($body);
+
+            if ($html !== '') {
+                $mailer->isHtml(true);
+                $mailer->setBody($html);
+                $mailer->AltBody = $text;
+            } else {
+                $mailer->setBody($text);
+            }
+
             $mailer->send();
 
             return true;

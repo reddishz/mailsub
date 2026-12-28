@@ -111,12 +111,6 @@ final class Mailsub extends CMSPlugin implements SubscriberInterface
     private function helper(): MailsubHelper
     {
         $app = $this->getApplication() ?: \Joomla\CMS\Factory::getApplication();
-        $language = $app->getLanguage() ?: \Joomla\CMS\Factory::getLanguage();
-
-        if ($language) {
-            $language->load('plg_system_mailsub', JPATH_ADMINISTRATOR);
-        }
-
         $db = $this->getDatabase() ?: \Joomla\CMS\Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
 
         return new MailsubHelper($db, $app, $this->params);
