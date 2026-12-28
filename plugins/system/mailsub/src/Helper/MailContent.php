@@ -126,7 +126,7 @@ class MailContent
             return '';
         }
 
-        foreach (['image_intro', 'image_fulltext'] as $field) {
+        foreach (['image_fulltext', 'image_intro'] as $field) {
             $raw = trim((string) ($images[$field] ?? ''));
 
             if ($raw !== '') {
