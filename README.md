@@ -4,6 +4,8 @@ Joomla 邮件订阅扩展。
 
 站点访客留下邮箱后，可在新文章发布时收到通知。接收人点击邮件中的取消链接即可退订。
 
+![邮件订阅示意图：留邮箱、收回执、收新文章通知](assets/subscribe-flow.png)
+
 产品页：[https://srs.pub/](https://srs.pub/)
 
 ## 安装
