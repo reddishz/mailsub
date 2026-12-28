@@ -10,11 +10,19 @@ Joomla 邮件订阅扩展。
 
 ## 安装
 
-1. 下载当前安装包：[pkg_mailsub.zip](https://github.com/reddishz/mailsub/releases/latest/download/pkg_mailsub.zip)。也可以打开 [最新 Release](https://github.com/reddishz/mailsub/releases/latest)。该 `latest` 地址会指向当前最新正式发布。
-2. 在 Joomla 5.4 后台安装该安装包。
-3. 启用 **System - Mail Subscribe**。
-4. 发布 **Mail Subscribe** 模块，并指定显示位置。
-5. 确认站点能够发信。
+1. 在 Joomla 5.4 后台打开 **系统 → 安装 → 扩展**，两种方式任选：
+   - **从网址安装**：切换到 **Install from URL**，填入下面的地址并安装。
+
+     ```text
+     https://github.com/reddishz/mailsub/releases/latest/download/pkg_mailsub.zip
+     ```
+
+   - **上传安装包**：下载 [pkg_mailsub.zip](https://github.com/reddishz/mailsub/releases/latest/download/pkg_mailsub.zip)，再切换到 **Upload Package File** 上传安装。
+
+   以上地址始终指向最新正式版。
+2. 启用 **System - Mail Subscribe**。
+3. 发布 **Mail Subscribe** 模块，并指定显示位置。
+4. 确认站点能够发信。
 
 安装后，站点会记住本产品的更新通道。之后可在 **系统 → 更新 → 扩展** 中检查并安装新版本。变更说明见 [CHANGELOG.md](CHANGELOG.md)。
 
