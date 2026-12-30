@@ -1,10 +1,54 @@
 # mailsub
 
+Email subscription for Joomla.
+
+A visitor leaves an email address. When the site publishes a new article, that reader receives a notice. The notice includes a cancel link.
+
+![Before: the reader list belongs to the platform. After: a subscribe form and a new-article mail with cover, title and Read more.](assets/subscribe-compare-en.png)
+
+Product page: [以设计为边界，代码靠 AI：两个 Joomla 插件的实战案例](https://srs.pub/case/design-centric-ai-coding.html)
+
+## Install
+
+1. In the Joomla 5.4 administrator, open **System → Install → Extensions**. Use either method:
+   - **Install from URL**: switch to **Install from URL**, paste the address below, and install.
+
+     ```text
+     https://github.com/reddishz/mailsub/releases/latest/download/pkg_mailsub.zip
+     ```
+
+   - **Upload the package**: download [pkg_mailsub.zip](https://github.com/reddishz/mailsub/releases/latest/download/pkg_mailsub.zip), switch to **Upload Package File**, and upload it.
+
+   Both addresses always point to the latest stable release.
+2. Enable **System - Mail Subscribe**.
+3. Publish the **Mail Subscribe** module and choose its position.
+4. Confirm that the site can send mail.
+
+After installation, the site remembers this product's update channel. Later versions can be checked and installed under **System → Update → Extensions**. See [CHANGELOG.md](CHANGELOG.md).
+
+## Use
+
+- A visitor who submits a valid address is subscribed at once and receives a receipt. The receipt is not required for the subscription to take effect.
+- After a successful submit on this browser, the form shows Subscribed. Clicking it shows the form again.
+- When an article first becomes published, addresses that can still receive mail get a notice for that article.
+- The notice shows the cover, title, summary and a read button. The cover is the full-article image, or the intro image if there is no full-article image. The summary is the article intro, or the meta description if there is no intro.
+- The notice contains a cancel link. Opening it stops further notices immediately. The receipt also offers a way to cancel.
+- Mail uses the site's default front-end language. Chinese and English are included. Other languages use English.
+- The plugin can name an administrator email. If it is empty, statistics go to the site mail-from address. If both are empty, statistics are not sent. A statistics message is sent after a subscribe, an unsubscribe, and a finished article send.
+
+Issues: [Issues](https://github.com/reddishz/mailsub/issues)
+
+License: [GPL-2.0-or-later](LICENSE)
+
+---
+
+# mailsub
+
 Joomla 邮件订阅扩展。
 
 站点访客留下邮箱后，可在新文章发布时收到通知。接收人点击邮件中的取消链接即可退订。
 
-![邮件订阅示意图：留邮箱、收回执、收新文章通知](assets/subscribe-flow.png)
+![之前：读者名单在平台手里。之后：订阅框，以及带封面、标题和阅读全文的新文章通知。](assets/subscribe-compare.png)
 
 产品页：[以设计为边界，代码靠 AI：两个 Joomla 插件的实战案例](https://srs.pub/case/design-centric-ai-coding.html)
 
